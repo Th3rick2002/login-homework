@@ -18,7 +18,7 @@ public class AppDBContext : DbContext
 
         modelBuilder.Entity<User>(entity =>
         {
-            entity.ToTable("users", "auth");
+            entity.ToTable("users");
 
             entity.HasKey(e => e.Id);
 
