@@ -1,3 +1,4 @@
+using WebApplication1.Models;
 using WebApplication1.Repository.Interface;
 using WebApplication1.Services.Interfaces;
 
@@ -12,11 +13,11 @@ public class AuthService : IAuthService
         _userRepository = userRepository;
     }
 
-    public bool Login(string username, string password)
+    public User? Login(string username, string password)
     {
         var user = _userRepository.GetByUsername(username);
-        if (user == null) return false;
-        
-        return user.Password == password;
+        if (user == null) return null;
+
+        return user;
     }
 }

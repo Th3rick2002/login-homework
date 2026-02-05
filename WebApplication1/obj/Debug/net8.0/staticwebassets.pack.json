@@ -1,6 +1,14 @@
 {
   "Files": [
     {
+      "Id": "/home/erick/RiderProjects/WebApplication1/WebApplication1/wwwroot/css/login.css",
+      "PackagePath": "staticwebassets/css/login.css"
+    },
+    {
+      "Id": "/home/erick/RiderProjects/WebApplication1/WebApplication1/wwwroot/css/rooms.css",
+      "PackagePath": "staticwebassets/css/rooms.css"
+    },
+    {
       "Id": "/home/erick/RiderProjects/WebApplication1/WebApplication1/wwwroot/css/site.css",
       "PackagePath": "staticwebassets/css/site.css"
     },

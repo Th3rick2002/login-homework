@@ -1,9 +1,11 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using Microsoft.EntityFrameworkCore;
 
 namespace WebApplication1.Models;
 
 [Table("users")]
+[Index(nameof(Username), IsUnique = true)]
 public class User
 {
     [Column("id")]
@@ -18,6 +20,4 @@ public class User
     [MaxLength(255)]
     [Column("password")]
     public String Password {get; set;}
-    
-    
 }

@@ -1,0 +1,22 @@
+@model WebApplication1.ViewModels.HomeViewModel
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Home</title>
+</head>
+<body>
+<div>
+    <h1>Hello <span>@User.Identity?.Name</span></h1>
+    
+    <form asp-controller="Auth" asp-action="Logout" method="post">
+        <button type="submit">Cerrar sesión</button>
+    </form>
+</div>
+</body>
+</html>

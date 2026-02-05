@@ -1,0 +1,66 @@
+@model List<WebApplication1.Models.Room>
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Habitaciones</title>
+    <link rel="stylesheet" href="~/css/rooms.css" />
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Habitaciones</h1>
+        <a asp-action="Create" class="btn btn-primary">Nueva habitación</a>
+    </div>
+
+    <table>
+        <thead>
+        <tr>
+            <th>#</th>
+            <th>Habitación</th>
+            <th>Descripción</th>
+            <th>Capacidad</th>
+            <th>Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var room in Model)
+        {
+            <tr>
+                <td>@room.IdRoom</td>
+                <td>@room.RoomNumber</td>
+                <td>@room.Description</td>
+                <td>@room.NumberGuests</td>
+                <td>
+                    <div class="actions">
+                        <a asp-action="Edit"
+                           asp-route-id="@room.IdRoom"
+                           class="btn btn-warning">
+                            Editar
+                        </a>
+
+                        <form asp-action="Delete"
+                              method="post"
+                              style="display:inline">
+                            <input type="hidden" name="id" value="@room.IdRoom" />
+                            <button type="submit" class="btn btn-danger">
+                                Eliminar
+                            </button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+
+</div>
+
+</body>
+</html>

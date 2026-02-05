@@ -1,6 +1,8 @@
+using WebApplication1.Models;
+
 namespace WebApplication1.Services.Interfaces;
 
 public interface IAuthService
 {
-    bool Login(string username, string password);
+    User? Login(string username, string password);
 }

@@ -1,0 +1,47 @@
+@model WebApplication1.Models.Room
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Editar habitación</title>
+    <link rel="stylesheet" href="~/css/rooms.css" />
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Editar habitación</h2>
+
+    <form asp-action="Edit" method="post">
+        <input type="hidden" asp-for="IdRoom" />
+
+        <div class="form-group">
+            <label>Número de habitación</label>
+            <input asp-for="RoomNumber" />
+            <span asp-validation-for="RoomNumber" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Descripción</label>
+            <input asp-for="Description" />
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Número de huéspedes</label>
+            <input asp-for="NumberGuests" />
+            <span asp-validation-for="NumberGuests" class="text-danger"></span>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a asp-action="Index" class="btn btn-danger">Cancelar</a>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>
